@@ -1,56 +1,66 @@
+# Store Queen Positions
+board = []
+
+
+# Print Chess Board
+def show(n):
+
+    for i in range(n):
+
+        for j in range(n):
+
+            if board[i] == j:
+                print("Q", end=" ")
+
+            else:
+                print("_", end=" ")
+
+        print()
+
+    print()
+
+
 # Check Safe Position
-def safe(board, row, col, n):
+def safe(row, col):
 
-    # Upper Column
-    for i in range(row):
-        if board[i][col] == 1:
+    for i in range(len(board)):
+
+        # Same Column
+        if board[i] == col:
             return False
 
-    # Upper Left Diagonal
-    i = row - 1
-    j = col - 1
-
-    while i >= 0 and j >= 0:
-
-        if board[i][j] == 1:
+        # Same Diagonal
+        if abs(board[i] - col) == abs(i - row):
             return False
-
-        i -= 1
-        j -= 1
-
-    # Upper Right Diagonal
-    i = row - 1
-    j = col + 1
-
-    while i >= 0 and j < n:
-
-        if board[i][j] == 1:
-            return False
-
-        i -= 1
-        j += 1
 
     return True
 
 
-# N-Queen Function
-def solve(board, row, n):
+# Solve N-Queen
+def solve(row, n):
 
     # All Queens Placed
     if row == n:
+
+        print("Solution :\n")
+
+        show(n)
+
         return True
 
     for col in range(n):
 
-        if safe(board, row, col, n):
+        if safe(row, col):
 
-            board[row][col] = 1
+            # Place Queen
+            board.append(col)
 
-            if solve(board, row + 1, n):
+            # Recursive Call
+            if solve(row + 1, n):
                 return True
 
             # Backtrack
-            board[row][col] = 0
+            board.pop()
 
     return False
 
@@ -58,19 +68,10 @@ def solve(board, row, n):
 # Board Size
 n = 4
 
-# Create Empty Board
-board = []
+print("Solving", n, "Queens Problem :\n")
 
-for i in range(n):
-    board.append([0] * n)
+# Start Solving
+result = solve(0, n)
 
-# Solve N-Queen
-if solve(board, 0, n):
-
-    print("Solution Found:\n")
-
-    for row in board:
-        print(row)
-
-else:
-    print("No Solution")
+if not result:
+    print("No Solution Found")
